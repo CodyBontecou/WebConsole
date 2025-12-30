@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Console</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">Web Console</h1>
+            <div class="header-actions">
+                <button id="clearBtn" class="btn btn-clear" title="Clear all logs">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                    </svg>
+                </button>
+                <button id="scrollToggle" class="btn btn-scroll active" title="Auto-scroll">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="log">Logs</button>
+            <button class="tab" data-filter="warn">Warnings</button>
+            <button class="tab" data-filter="error">Errors</button>
+            <button class="tab" data-filter="network">Network</button>
+        </nav>
+
+        <div class="url-bar" id="urlBar">
+            <span class="url-text">No page loaded</span>
+        </div>
+
+        <main class="log-container" id="logContainer">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">{ }</div>
+                <p>No logs captured yet</p>
+                <p class="empty-hint">Navigate to a webpage to start capturing</p>
+            </div>
+        </main>
+    </div>
+
+    <template id="logEntryTemplate">
+        <div class="log-entry">
+            <div class="log-header">
+                <span class="log-level"></span>
+                <span class="log-time"></span>
+            </div>
+            <div class="log-content"></div>
+            <div class="log-details hidden"></div>
+        </div>
+    </template>
+
+    <template id="networkEntryTemplate">
+        <div class="network-entry">
+            <div class="network-header">
+                <span class="network-method"></span>
+                <span class="network-url"></span>
+                <span class="network-status"></span>
+                <span class="network-duration"></span>
+            </div>
+            <div class="network-details hidden">
+                <div class="network-section">
+                    <h4>Request Headers</h4>
+                    <pre class="network-headers request-headers"></pre>
+                </div>
+                <div class="network-section request-body-section hidden">
+                    <h4>Request Body</h4>
+                    <pre class="network-body request-body"></pre>
+                </div>
+                <div class="network-section">
+                    <h4>Response Headers</h4>
+                    <pre class="network-headers response-headers"></pre>
+                </div>
+                <div class="network-section">
+                    <h4>Response Body</h4>
+                    <pre class="network-body response-body"></pre>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="popup.js"></script>
+</body>
+</html>
